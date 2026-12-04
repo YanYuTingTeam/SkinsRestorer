@@ -19,8 +19,6 @@ package net.skinsrestorer;
 
 import ch.jalu.configme.SettingsManager;
 import ch.jalu.injector.Injector;
-import net.skinsrestorer.shared.config.APIConfig;
-import net.skinsrestorer.shared.config.AdvancedConfig;
 import net.skinsrestorer.shared.connections.ServiceCheckerService;
 import net.skinsrestorer.shared.plugin.SRPlatformAdapter;
 import net.skinsrestorer.shared.plugin.SRPlugin;
@@ -38,7 +36,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.doAnswer;
-import static org.mockito.Mockito.when;
 
 @ExtendWith({MockitoExtension.class, SRExtension.class})
 class ServicesTest {
@@ -65,9 +62,7 @@ class ServicesTest {
         injector.register(SkinsRestorerLocale.class, skinsRestorerLocale);
         injector.register(SRPlatformAdapter.class, srPlatformAdapter);
 
-        when(settings.getProperty(APIConfig.MOJANG_BATCH_WINDOW_SECONDS)).thenReturn(1);
-        when(settings.getProperty(AdvancedConfig.NO_CONNECTIONS)).thenReturn(false);
-        when(settings.getProperty(APIConfig.ELYBY_ENABLED)).thenReturn(false);
+        SettingsHelper.returnDefaultsForAllProperties(settings);
 
         injector.register(SettingsManager.class, settings);
 

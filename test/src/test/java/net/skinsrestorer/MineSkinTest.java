@@ -21,8 +21,6 @@ import ch.jalu.configme.SettingsManager;
 import ch.jalu.injector.Injector;
 import lombok.extern.slf4j.Slf4j;
 import net.skinsrestorer.api.connections.model.MineSkinResponse;
-import net.skinsrestorer.shared.config.APIConfig;
-import net.skinsrestorer.shared.config.AdvancedConfig;
 import net.skinsrestorer.shared.connections.MineSkinAPIImpl;
 import net.skinsrestorer.shared.subjects.messages.SkinsRestorerLocale;
 import net.skinsrestorer.shared.utils.MetricsCounter;
@@ -34,7 +32,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.mockito.Mockito.when;
 
 @Slf4j
 @ExtendWith({MockitoExtension.class, SRExtension.class})
@@ -50,8 +47,7 @@ class MineSkinTest {
         assertDoesNotThrow(() -> {
             injector.register(SkinsRestorerLocale.class, skinsRestorerLocale);
 
-            when(settings.getProperty(APIConfig.MINESKIN_API_KEY)).thenReturn("");
-            when(settings.getProperty(AdvancedConfig.NO_CONNECTIONS)).thenReturn(false);
+            SettingsHelper.returnDefaultsForAllProperties(settings);
 
             injector.register(SettingsManager.class, settings);
 

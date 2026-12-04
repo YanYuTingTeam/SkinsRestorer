@@ -18,6 +18,7 @@
 package net.skinsrestorer.shared.connections.http;
 
 import ch.jalu.configme.SettingsManager;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.skinsrestorer.shared.config.AdvancedConfig;
@@ -32,11 +33,22 @@ import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.TreeMap;
 
-@RequiredArgsConstructor(onConstructor_ = @Inject)
-public class HttpClient {
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
+public class HttpClient implements AutoCloseable {
     private final SRLogger logger;
     private final SettingsManager settings;
+    private final RoutedHttpTransport routed;
+
+    @Inject
+    public HttpClient(SRLogger logger, SettingsManager settings) {
+        this(logger, settings, new RoutedHttpTransport());
+    }
+
+    public static void validateOutboundSettings(SettingsManager settings) throws IOException {
+        OutboundRoute.configured(settings);
+    }
 
     private InputStream extractInputStream(HttpsURLConnection connection) throws IOException {
         InputStream is;
@@ -74,56 +86,68 @@ public class HttpClient {
     public HttpResponse execute(URI uri, RequestBody requestBody, HttpType accepts,
                                 String userAgent, HttpMethod method,
                                 Map<String, String> headers, int timeout) throws IOException {
+        return send(uri, requestBody, accepts, userAgent, method, headers, timeout, true);
+    }
+
+    /** Update checks are not player/API requests; preserve the JVM's existing route. */
+    public HttpResponse getWithSystemRoute(URI uri, String userAgent, int timeout) throws IOException {
+        return send(uri, null, HttpType.JSON, userAgent, HttpMethod.GET, Map.of(), timeout, false);
+    }
+
+    private HttpResponse send(URI uri, RequestBody requestBody, HttpType accepts, String userAgent,
+                              HttpMethod method, Map<String, String> headers, int timeout, boolean allowCustomRoute)
+            throws IOException {
         if (settings.getProperty(AdvancedConfig.NO_CONNECTIONS)) {
             throw new IOException("Connections are disabled.");
         }
-
-        long start = System.currentTimeMillis();
-        URL url = uri.toURL();
-
-        // Ensure we're never sending a request to a non-HTTPS URL.
-        if (!"https".equals(url.getProtocol())) {
+        if (!"https".equalsIgnoreCase(uri.getScheme())) {
             throw new IOException("Only HTTPS is supported.");
         }
 
-        logger.debug("Sending %s request to %s with body: %s".formatted(method, url, requestBody));
+        long start = System.currentTimeMillis();
+        logger.debug("Sending %s request to %s".formatted(method, uri));
+        Map<String, String> requestHeaders = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        requestHeaders.put("Accept", accepts.getContentType());
+        requestHeaders.put("User-Agent", userAgent);
+        requestHeaders.putAll(headers);
+        byte[] body = null;
+        if (requestBody != null) {
+            requestHeaders.put("Content-Type", requestBody.type().getContentType());
+            body = requestBody.body().getBytes(StandardCharsets.UTF_8);
+        }
 
+        OutboundRoute route = allowCustomRoute ? OutboundRoute.configured(settings) : null;
+        HttpResponse response = route == null ? executeDefault(uri.toURL(), method, requestHeaders, body, timeout)
+                : routed.execute(uri, method, requestHeaders, body, timeout, route);
+
+        logger.debug("Response body: %s".formatted(response.body().replace("\n", "").replace("\r", "")));
+        logger.debug("Response code: %d".formatted(response.statusCode()));
+        logger.debug("Request took %dms.".formatted(System.currentTimeMillis() - start));
+        return response;
+    }
+
+    private HttpResponse executeDefault(URL url, HttpMethod method, Map<String, String> headers,
+                                        byte[] body, int timeout) throws IOException {
         HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
         connection.setRequestMethod(method.name());
         connection.setConnectTimeout(timeout);
         connection.setReadTimeout(timeout);
-        connection.setDoInput(true);
         connection.setUseCaches(false);
-
-        connection.setRequestProperty("Accept", accepts.getContentType());
-        connection.setRequestProperty("User-Agent", userAgent);
-
-        for (Map.Entry<String, String> header : headers.entrySet()) {
-            connection.setRequestProperty(header.getKey(), header.getValue());
-        }
-
-        connection.setDoOutput(requestBody != null);
-        if (requestBody != null) {
-            connection.setRequestProperty("Content-Type", requestBody.type().getContentType());
-
-            byte[] body = requestBody.body().getBytes(StandardCharsets.UTF_8);
+        headers.forEach(connection::setRequestProperty);
+        if (body != null) {
+            connection.setDoOutput(true);
             connection.setFixedLengthStreamingMode(body.length);
             try (OutputStream output = connection.getOutputStream()) {
                 output.write(body);
             }
         }
-
         connection.connect();
+        return parseResponse(connection);
+    }
 
-        HttpResponse response = parseResponse(connection);
-
-        logger.debug("Response body: %s".formatted(response.body()
-                .replace("\n", "")
-                .replace("\r", "")));
-        logger.debug("Response code: %d".formatted(response.statusCode()));
-        logger.debug("Request took %dms.".formatted(System.currentTimeMillis() - start));
-
-        return response;
+    @Override
+    public void close() {
+        routed.close();
     }
 
     public enum HttpMethod {

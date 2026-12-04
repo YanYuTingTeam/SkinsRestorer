@@ -8,6 +8,7 @@ bstats = "3.2.1"
 testcontainers = "2.0.5"
 slf4j = "2.0.20"
 gson = "2.15.0"
+httpclient5 = "5.6.5"
 bungeecord-api = "1.21-R0.4"
 bstats-bungeecord = "3.2.1"
 cloud-bungee = "2.0.1"
@@ -28,6 +29,8 @@ floodgate = "2.2.2-SNAPSHOT"
 reflect = "1.6.4"
 
 [libraries]
+
+httpclient5 = { module = "org.apache.httpcomponents.client5:httpclient5", version.ref = "httpclient5" }
 
 adventure-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 adventure-text-serializer-gson = { module = "net.kyori:adventure-text-serializer-gson", version.ref = "adventure" }

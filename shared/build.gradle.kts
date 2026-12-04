@@ -8,6 +8,7 @@ dependencies {
     implementation(projects.skinsrestorerScissors)
 
     api(libs.gson)
+    implementation(libs.httpclient5)
     implementation(libs.mariadb.java.client) {
         exclude("com.github.waffle", "waffle-jna")
     }

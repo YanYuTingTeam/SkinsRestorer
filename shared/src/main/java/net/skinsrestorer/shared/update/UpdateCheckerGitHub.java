@@ -34,7 +34,6 @@ import javax.inject.Inject;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
-import java.util.Collections;
 import java.util.Optional;
 
 /**
@@ -62,13 +61,7 @@ public class UpdateCheckerGitHub {
 
     public void checkForUpdate(UpdateCause cause, UpdateDownloader downloader) {
         try {
-            HttpResponse response = httpClient.execute(RELEASES_URL_LATEST,
-                    null,
-                    HttpClient.HttpType.JSON,
-                    plugin.getUserAgent(),
-                    HttpClient.HttpMethod.GET,
-                    Collections.emptyMap(),
-                    90_000);
+            HttpResponse response = httpClient.getWithSystemRoute(RELEASES_URL_LATEST, plugin.getUserAgent(), 90_000);
             if (response.statusCode() == 404) {
                 logger.debug("No published BungeeCord release is available yet.");
                 return;

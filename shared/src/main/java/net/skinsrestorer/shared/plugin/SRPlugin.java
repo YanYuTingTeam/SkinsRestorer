@@ -41,6 +41,7 @@ import net.skinsrestorer.shared.connections.MineSkinAPIImpl;
 import net.skinsrestorer.shared.connections.MojangAPIImpl;
 import net.skinsrestorer.shared.connections.RecommendationsState;
 import net.skinsrestorer.shared.connections.ServiceCheckerService;
+import net.skinsrestorer.shared.connections.http.HttpClient;
 import net.skinsrestorer.shared.exception.InitializeException;
 import net.skinsrestorer.shared.floodgate.FloodgateUtil;
 import net.skinsrestorer.shared.log.SRLogger;
@@ -152,6 +153,12 @@ public class SRPlugin {
         logger.setDebug(settings.getProperty(DevConfig.DEBUG) || unitTest);
 
         revertSettings(settings);
+        try {
+            HttpClient.validateOutboundSettings(settings);
+        } catch (IOException e) {
+            logger.warning("Invalid outbound HTTP configuration; routed requests will fail until corrected: "
+                    + e.getMessage());
+        }
     }
 
     private void revertSettings(SettingsManager settings) {
@@ -382,7 +389,14 @@ public class SRPlugin {
     }
 
     public void shutdown() {
-        adapter.shutdownCleanup();
-        shutdownHooks.forEach(Runnable::run);
+        try {
+            adapter.shutdownCleanup();
+            shutdownHooks.forEach(Runnable::run);
+        } finally {
+            HttpClient client = injector.getIfAvailable(HttpClient.class);
+            if (client != null) {
+                client.close();
+            }
+        }
     }
 }

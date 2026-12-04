@@ -24,6 +24,24 @@ import ch.jalu.configme.properties.Property;
 import static ch.jalu.configme.properties.PropertyInitializer.newProperty;
 
 public class APIConfig implements SettingsHolder {
+    public static final String OUTBOUND_PREFIX = "api.outbound.";
+    @Comment({
+            "Override the network route for skin services and commands (including /sr dump).",
+            "When disabled, keep the existing JVM network settings. Does not affect updates or other plugins."
+    })
+    public static final Property<Boolean> OUTBOUND_ENABLED = newProperty(OUTBOUND_PREFIX + "enabled", false);
+    @Comment({
+            "Local IPv4 or IPv6 address to bind before connecting to the service or HTTP proxy.",
+            "Leave empty to let the OS choose. This must be an address assigned to this machine, not a NAT address."
+    })
+    public static final Property<String> OUTBOUND_BIND_IP = newProperty(OUTBOUND_PREFIX + "bindIp", "");
+    @Comment("Use an HTTP CONNECT proxy. When false and outbound routing is enabled, connect directly.")
+    public static final Property<Boolean> OUTBOUND_PROXY_ENABLED = newProperty(OUTBOUND_PREFIX + "proxy.enabled", false);
+    @Comment("IPv4 or IPv6 address of the HTTP proxy (without a URL scheme or port).")
+    public static final Property<String> OUTBOUND_PROXY_IP = newProperty(OUTBOUND_PREFIX + "proxy.ip", "127.0.0.1");
+    @Comment("TCP port of the HTTP CONNECT proxy. Authentication and SOCKS are not supported.")
+    public static final Property<Integer> OUTBOUND_PROXY_PORT = newProperty(OUTBOUND_PREFIX + "proxy.port", 8080);
+
     @Comment({
             "Add a MineSkin API key to reduce request times.",
             "Request a key at https://mineskin.org/apikey",

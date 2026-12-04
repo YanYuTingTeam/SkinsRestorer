@@ -32,6 +32,7 @@ fun ShadowJar.configureRelocations() {
     relocate("com.google.errorprone", "net.skinsrestorer.shadow.errorprone")
 
     relocate("net.kyori", "net.skinsrestorer.shadow.kyori")
+    relocate("org.apache.hc", "net.skinsrestorer.shadow.httpcomponents")
     relocate("org.bstats", "net.skinsrestorer.shadow.bstats")
 
     relocate("org.mariadb.jdbc", "net.skinsrestorer.shadow.mariadb")

@@ -84,6 +84,7 @@ public class DumpService {
         for (Property<?> key : configurationData.getProperties()) {
             // Exclude sensitive data
             if (key.getPath().startsWith("database.")
+                    || key.getPath().startsWith(APIConfig.OUTBOUND_PREFIX)
                     || key.getPath().equals(APIConfig.MINESKIN_API_KEY.getPath())) {
                 continue;
             }
