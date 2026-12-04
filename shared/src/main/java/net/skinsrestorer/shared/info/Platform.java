@@ -23,11 +23,7 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum Platform {
-    BUKKIT("Bukkit", PlatformType.SERVER),
-    FABRIC("Fabric", PlatformType.SERVER),
-    NEO_FORGE("NeoForge", PlatformType.SERVER),
-    BUNGEE_CORD("BungeeCord", PlatformType.PROXY),
-    VELOCITY("Velocity", PlatformType.PROXY);
+    BUNGEE_CORD("BungeeCord", PlatformType.PROXY);
 
     private final String friendlyName;
     private final PlatformType platformType;

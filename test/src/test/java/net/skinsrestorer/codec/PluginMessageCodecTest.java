@@ -74,8 +74,8 @@ class PluginMessageCodecTest {
         assertInstanceOf(GUIActionListChannelPayload.class, result.channelPayload());
         var list = (GUIActionListChannelPayload) result.channelPayload();
         assertEquals(1, list.actions().size());
-        assertInstanceOf(GUIActionChannelPayload.SetSkinPayload.class, list.actions().getFirst().payload());
-        var setSkin = (GUIActionChannelPayload.SetSkinPayload) list.actions().getFirst().payload();
+        assertInstanceOf(GUIActionChannelPayload.SetSkinPayload.class, list.actions().get(0).payload());
+        var setSkin = (GUIActionChannelPayload.SetSkinPayload) list.actions().get(0).payload();
         assertEquals(skin, setSkin.skinIdentifier());
     }
 
@@ -87,7 +87,7 @@ class PluginMessageCodecTest {
 
         var result = roundTrip(SRProxyPluginMessage.CODEC, message);
         var list = (GUIActionListChannelPayload) result.channelPayload();
-        assertInstanceOf(GUIActionChannelPayload.ClearSkinPayload.class, list.actions().getFirst().payload());
+        assertInstanceOf(GUIActionChannelPayload.ClearSkinPayload.class, list.actions().get(0).payload());
     }
 
     @Test
@@ -98,7 +98,7 @@ class PluginMessageCodecTest {
 
         var result = roundTrip(SRProxyPluginMessage.CODEC, message);
         var list = (GUIActionListChannelPayload) result.channelPayload();
-        var openPage = (GUIActionChannelPayload.OpenPagePayload) list.actions().getFirst().payload();
+        var openPage = (GUIActionChannelPayload.OpenPagePayload) list.actions().get(0).payload();
         assertEquals(3, openPage.page());
         assertEquals(PageType.FAVOURITES, openPage.type());
     }
@@ -112,7 +112,7 @@ class PluginMessageCodecTest {
 
         var result = roundTrip(SRProxyPluginMessage.CODEC, message);
         var list = (GUIActionListChannelPayload) result.channelPayload();
-        var addFav = (GUIActionChannelPayload.AddFavouritePayload) list.actions().getFirst().payload();
+        var addFav = (GUIActionChannelPayload.AddFavouritePayload) list.actions().get(0).payload();
         assertEquals(skin, addFav.skinIdentifier());
     }
 
@@ -125,7 +125,7 @@ class PluginMessageCodecTest {
 
         var result = roundTrip(SRProxyPluginMessage.CODEC, message);
         var list = (GUIActionListChannelPayload) result.channelPayload();
-        var removeFav = (GUIActionChannelPayload.RemoveFavouritePayload) list.actions().getFirst().payload();
+        var removeFav = (GUIActionChannelPayload.RemoveFavouritePayload) list.actions().get(0).payload();
         assertEquals(skin, removeFav.skinIdentifier());
     }
 

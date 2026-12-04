@@ -82,7 +82,7 @@ public class PlayerStorageImpl implements PlayerStorage {
 
         try {
             List<HistoryData> result = adapterReference.get().getPlayerHistory(uuid, skip, 1);
-            return result.isEmpty() ? Optional.empty() : Optional.of(result.getFirst());
+            return result.isEmpty() ? Optional.empty() : Optional.of(result.get(0));
         } catch (StorageAdapter.StorageException e) {
             logger.severe("Failed to get skin data of player %s".formatted(uuid), e);
         }
@@ -276,7 +276,7 @@ public class PlayerStorageImpl implements PlayerStorage {
             return Optional.empty();
         }
 
-        String selectedSkin = skins.size() == 1 ? skins.getFirst() : SRHelpers.getRandomEntry(skins);
+        String selectedSkin = skins.size() == 1 ? skins.get(0) : SRHelpers.getRandomEntry(skins);
         if ("<random>".equalsIgnoreCase(selectedSkin)) {
             var randomRecommendation = recommendationsState.getRandomRecommendation();
             if (randomRecommendation.isPresent()) {

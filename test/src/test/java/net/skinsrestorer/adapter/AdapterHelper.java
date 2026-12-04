@@ -81,11 +81,11 @@ public final class AdapterHelper {
 
             List<HistoryData> history = adapter.getPlayerHistory(playerId, 0, 10);
             assertEquals(1, history.size());
-            assertEquals(historyEntry, history.getFirst());
+            assertEquals(historyEntry, history.get(0));
 
             List<FavouriteData> favourites = adapter.getPlayerFavourites(playerId, 0, 10);
             assertEquals(1, favourites.size());
-            assertEquals(favouriteEntry, favourites.getFirst());
+            assertEquals(favouriteEntry, favourites.get(0));
 
             testNonExistentData(adapter);
             testCacheReadBack(adapter);
@@ -264,7 +264,7 @@ public final class AdapterHelper {
         adapter.removeCooldown(cooldownOwner, "group1");
         cooldowns = adapter.getCooldowns(cooldownOwner);
         assertEquals(1, cooldowns.size());
-        assertEquals("group2", cooldowns.getFirst().groupName());
+        assertEquals("group2", cooldowns.get(0).groupName());
 
         // Remove remaining cooldown
         adapter.removeCooldown(cooldownOwner, "group2");

@@ -1,5 +1,4 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-import com.github.jengelman.gradle.plugins.shadow.transformers.PreserveFirstFoundResourceTransformer
 
 plugins {
     id("sr.base-logic")
@@ -18,7 +17,6 @@ tasks {
         filesNotMatching("META-INF/services/**") {
             duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         }
-        transform<PreserveFirstFoundResourceTransformer>()
         exclude("META-INF/annotations.shadow.kotlin_module")
         configureRelocations()
     }
@@ -33,7 +31,7 @@ fun ShadowJar.configureRelocations() {
     relocate("com.google.gson", "net.skinsrestorer.shadow.gson")
     relocate("com.google.errorprone", "net.skinsrestorer.shadow.errorprone")
 
-    relocate("com.cryptomorin.xseries", "net.skinsrestorer.shadow.xseries")
+    relocate("net.kyori", "net.skinsrestorer.shadow.kyori")
     relocate("org.bstats", "net.skinsrestorer.shadow.bstats")
 
     relocate("org.mariadb.jdbc", "net.skinsrestorer.shadow.mariadb")
@@ -49,8 +47,6 @@ fun ShadowJar.configureRelocations() {
     relocate("javax.inject", "net.skinsrestorer.shadow.javax.inject")
     relocate("javax.annotation", "net.skinsrestorer.shadow.javax.annotation")
     relocate("ch.jalu.injector", "net.skinsrestorer.shadow.injector")
-
-    relocate("com.github.puregero.multilib", "net.skinsrestorer.shadow.multilib")
 
     relocate("org.incendo.cloud", "net.skinsrestorer.shadow.cloud")
     relocate("io.leangen.geantyref", "net.skinsrestorer.shadow.geantyref")

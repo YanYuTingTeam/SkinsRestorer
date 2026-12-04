@@ -137,7 +137,7 @@ public final class ReflectionUtil {
     }
 
     private static Object getFieldByType(Object obj, Class<?> superClass, String typeName) throws ReflectiveOperationException {
-        return getFieldByTypeList(obj, superClass, typeName).getFirst();
+        return getFieldByTypeList(obj, superClass, typeName).get(0);
     }
 
     public static List<Object> getFieldByTypeList(Object obj, String typeName) throws ReflectiveOperationException {

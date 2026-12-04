@@ -1,8 +1,5 @@
-import com.github.jengelman.gradle.plugins.shadow.transformers.PreserveFirstFoundResourceTransformer
-
 plugins {
     id("sr.base-logic")
-    id("com.gradleup.shadow")
 }
 
 dependencies {
@@ -37,21 +34,22 @@ dependencies {
         isTransitive = false
     }
 
-    compileOnly(libs.spigot.api)
-    compileOnly(libs.floodgate.api)
+    compileOnly(libs.floodgate.api) {
+        exclude("org.geysermc.geyser", "common")
+    }
 
     api(libs.bundles.adventure.shared)
 }
 
-tasks {
-    shadowJar {
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-        mergeServiceFiles()
-        filesNotMatching("META-INF/services/**") {
-            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+// Keep the Crowdin sources in sync with upstream, but point packaged update notices at this distribution.
+tasks.processResources {
+    filteringCharset = "UTF-8"
+    filesMatching("locales/*.json") {
+        filter { line ->
+            if ("\"skinsrestorer.outdated\"" in line) {
+                line.replace("https://modrinth.com/plugin/skinsrestorer", "https://github.com/YanYuTingTeam/SkinsRestorer/releases")
+                    .replace("Modrinth", "GitHub")
+            } else line
         }
-        transform<PreserveFirstFoundResourceTransformer>()
-        exclude("META-INF/annotations.shadow.kotlin_module")
-        relocate("net.kyori", "net.skinsrestorer.shadow.kyori")
     }
 }

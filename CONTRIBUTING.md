@@ -13,17 +13,24 @@ Keep each change focused. Avoid unrelated formatting and dependency updates.
 
 ## Prepare a checkout
 
-Install JDK 25. Use the Gradle wrapper. Docker is required for tests that use Testcontainers. The default development branch is `dev`.
+Install JDK 17. Use the Gradle wrapper. Docker is required for tests that use Testcontainers. The default development branch is `dev`.
 
 Run the commands below from the repository root unless a command names another directory.
 On Windows, use `gradlew.bat` in place of `./gradlew` for Gradle commands.
 
+If a Windows JDK 17 build fails *before compilation* with `Unable to establish loopback connection`, try a short, writable socket directory for the current PowerShell session:
+
+```powershell
+$socketDir = (New-Item -ItemType Directory -Force .gradle/uds).FullName
+$env:JAVA_TOOL_OPTIONS += " `"-Djdk.net.unixdomain.tmpdir=$socketDir`""
+```
+
 ## Repository layout
 
 - `api/`, `shared/`: public API and shared behavior.
-- `bukkit/`, `bungee/`, `velocity/`, `mod/`: platform integrations.
+- `bungee/`: the only platform integration; its `shadowJar` writes `build/libs/SkinsRestorer.jar`.
 - `test/`: shared test infrastructure.
-- `universal/`: combined plugin artifact.
+- `build-data/`, `scissors/`: build metadata and skin-image utilities.
 - `buildSrc/`: compiler, formatting, and analysis conventions.
 
 ## Verify your change

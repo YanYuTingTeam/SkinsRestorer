@@ -25,10 +25,6 @@ public record EnvironmentInfo(boolean hybrid, Platform platform, PlatformType pl
 
         Platform platform = adapter.getPlatform();
 
-        // Find common hybrid class mixes
-        boolean hybrid = (platform == Platform.BUNGEE_CORD && info.isVelocity())
-                || (platform == Platform.VELOCITY && info.isBungeecord());
-
-        return new EnvironmentInfo(hybrid, platform, platform.getPlatformType(), info);
+        return new EnvironmentInfo(info.isVelocity(), platform, platform.getPlatformType(), info);
     }
 }

@@ -46,25 +46,11 @@ body:
     description: Describe the result you expected.
   validations:
     required: true
-- type: dropdown
-  id: platform
-  attributes:
-    label: Affected platform
-    description: Select the platform where the issue occurs.
-    options:
-    - Bukkit / Spigot / Paper
-    - BungeeCord / Waterfall
-    - Velocity
-    - Fabric or another mod loader
-    - Several platforms
-    - Not sure
-  validations:
-    required: true
 - type: textarea
   id: environment
   attributes:
     label: Versions and environment
-    description: SkinsRestorer version, proxy/backend builds, Minecraft client/mod loader, Java version,
+    description: SkinsRestorer version, BungeeCord and backend builds, Minecraft client version, Java version,
       relevant plugins, and redacted startup/error logs.
   validations:
     required: true

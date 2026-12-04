@@ -18,7 +18,12 @@
 package net.skinsrestorer.shared.listeners;
 
 import lombok.RequiredArgsConstructor;
-import net.skinsrestorer.shared.codec.SRProxyPluginMessage;
+import net.skinsrestorer.shared.codec.SRProxyPluginMessage.GUIActionChannelPayload;
+import net.skinsrestorer.shared.codec.SRProxyPluginMessage.GUIActionChannelPayload.AddFavouritePayload;
+import net.skinsrestorer.shared.codec.SRProxyPluginMessage.GUIActionChannelPayload.ClearSkinPayload;
+import net.skinsrestorer.shared.codec.SRProxyPluginMessage.GUIActionChannelPayload.OpenPagePayload;
+import net.skinsrestorer.shared.codec.SRProxyPluginMessage.GUIActionChannelPayload.RemoveFavouritePayload;
+import net.skinsrestorer.shared.codec.SRProxyPluginMessage.GUIActionChannelPayload.SetSkinPayload;
 import net.skinsrestorer.shared.commands.library.SRCommandManager;
 import net.skinsrestorer.shared.gui.SharedGUI;
 import net.skinsrestorer.shared.log.SRLogger;
@@ -41,23 +46,24 @@ public class GUIActionListener {
     private final SRCommandManager commandManager;
     private final PlayerStorageImpl playerStorage;
 
-    public void handle(SRPlayer player, List<SRProxyPluginMessage.GUIActionChannelPayload> actionChannelPayload) {
-        for (SRProxyPluginMessage.GUIActionChannelPayload payload : actionChannelPayload) {
-            SRProxyPluginMessage.GUIActionChannelPayload.GUIActionPayload<?> actionPayload = payload.payload();
-            SRHelpers.mustSupply(() -> switch (actionPayload) {
-                case SRProxyPluginMessage.GUIActionChannelPayload.OpenPagePayload(var page, var type) ->
-                        () -> adapter.openGUI(player, sharedGUI.createGUIPage(player, guiStorage.getGUIPage(player, page, type)));
-                case SRProxyPluginMessage.GUIActionChannelPayload.ClearSkinPayload ignored ->
-                        () -> commandManager.execute(player, "skin clear");
-                case SRProxyPluginMessage.GUIActionChannelPayload.SetSkinPayload(var skinIdentifier) ->
-                        () -> commandManager.execute(player, "skin set \"%s\"".formatted(skinIdentifier.getIdentifier()));
-                case SRProxyPluginMessage.GUIActionChannelPayload.AddFavouritePayload(var skinIdentifier) ->
-                        () -> playerStorage.addFavourite(player.getUniqueId(), FavouriteData.of(SRHelpers.getEpochSecond(), skinIdentifier));
-                case SRProxyPluginMessage.GUIActionChannelPayload.RemoveFavouritePayload(var skinIdentifier) ->
-                        () -> playerStorage.removeFavourite(player.getUniqueId(), skinIdentifier);
-                case SRProxyPluginMessage.GUIActionChannelPayload.UnknownActionPayload ignored ->
-                        () -> logger.warning("Received unknown action payload from server (Make sure the server and proxy are running the same version of SkinsRestorer) %s".formatted(SRHelpers.DOWNLOAD_URL));
-            });
+    public void handle(SRPlayer player, List<GUIActionChannelPayload> actionChannelPayload) {
+        for (GUIActionChannelPayload payload : actionChannelPayload) {
+            var actionPayload = payload.payload();
+            if (actionPayload instanceof OpenPagePayload open) {
+                var page = guiStorage.getGUIPage(player, open.page(), open.type());
+                adapter.openGUI(player, sharedGUI.createGUIPage(player, page));
+            } else if (actionPayload instanceof ClearSkinPayload) {
+                commandManager.execute(player, "skin clear");
+            } else if (actionPayload instanceof SetSkinPayload set) {
+                commandManager.execute(player, "skin set \"%s\"".formatted(set.skinIdentifier().getIdentifier()));
+            } else if (actionPayload instanceof AddFavouritePayload add) {
+                var favourite = FavouriteData.of(SRHelpers.getEpochSecond(), add.skinIdentifier());
+                playerStorage.addFavourite(player.getUniqueId(), favourite);
+            } else if (actionPayload instanceof RemoveFavouritePayload remove) {
+                playerStorage.removeFavourite(player.getUniqueId(), remove.skinIdentifier());
+            } else {
+                logger.warning("Received an unknown GUI action from the server. Check backend protocol compatibility.");
+            }
         }
     }
 }

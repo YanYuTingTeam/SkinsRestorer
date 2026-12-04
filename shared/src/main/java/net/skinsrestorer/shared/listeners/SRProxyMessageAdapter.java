@@ -52,14 +52,13 @@ public final class SRProxyMessageAdapter {
         adapter.runAsync(() -> {
             SRInputReader in = new SRInputReader(event.getData());
             SRProxyPluginMessage.ChannelPayload<?> msg = SRProxyPluginMessage.CODEC.read(in).channelPayload();
-            SRHelpers.mustSupply(() -> switch (msg) {
-                case SRProxyPluginMessage.GUIActionListChannelPayload(var actions) ->
-                        () -> guiActionListener.handle(event.getPlayer(), actions);
-                case SRProxyPluginMessage.AckChannelPayload(var ackId, var serverSrVersion) ->
-                        () -> proxyAckTracker.receivedAck(event.getPlayer(), ackId, serverSrVersion);
-                case SRProxyPluginMessage.UnknownChannelPayload ignored ->
-                        () -> logger.warning("Received unknown channel payload from server (Make sure the server and proxy are running the same version of SkinsRestorer) %s".formatted(SRHelpers.DOWNLOAD_URL));
-            });
+            if (msg instanceof SRProxyPluginMessage.GUIActionListChannelPayload gui) {
+                guiActionListener.handle(event.getPlayer(), gui.actions());
+            } else if (msg instanceof SRProxyPluginMessage.AckChannelPayload ack) {
+                proxyAckTracker.receivedAck(event.getPlayer(), ack.ackId(), ack.serverSrVersion());
+            } else {
+                logger.warning("Received an unknown message from the server. Check backend protocol compatibility.");
+            }
         });
     }
 }

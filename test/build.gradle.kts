@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    testFixturesApi(project(":skinsrestorer-shared", "shadow"))
+    testFixturesApi(projects.skinsrestorerShared)
 
     testImplementation(libs.bstats.base)
 
@@ -18,19 +18,12 @@ dependencies {
     testRuntimeOnly(libs.slf4j.simple)
 }
 
-val java8Probe = sourceSets.create("java8Probe")
-tasks.named<JavaCompile>(java8Probe.compileJavaTaskName) {
-    options.release.set(8)
-}
-
+val driverProbe = sourceSets.create("driverProbe")
 val packagedPlugin = rootProject.layout.buildDirectory.file("libs/SkinsRestorer.jar")
 tasks.test {
-    dependsOn(java8Probe.classesTaskName, ":skinsrestorer:shadeDowngradedApi")
+    dependsOn(":skinsrestorer-bungee:shadowJar", driverProbe.classesTaskName)
     inputs.file(packagedPlugin)
-    inputs.files(java8Probe.output)
+    inputs.files(driverProbe.output)
     systemProperty("skinsrestorer.packagedPlugin", packagedPlugin.get().asFile.absolutePath)
-    systemProperty("skinsrestorer.java8ProbeClasspath", java8Probe.output.classesDirs.asPath)
-    systemProperty("skinsrestorer.java8Executable", javaToolchains.launcherFor {
-        languageVersion.set(JavaLanguageVersion.of(8))
-    }.get().executablePath.asFile.absolutePath)
+    systemProperty("skinsrestorer.driverProbeClasspath", driverProbe.output.classesDirs.asPath)
 }

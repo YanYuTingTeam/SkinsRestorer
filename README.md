@@ -1,54 +1,17 @@
-<img align="right" src="https://github.com/SkinsRestorer/skinsrestorer.net/blob/main/public/logo.png?raw=true" height="150" width="150">
+# SkinsRestorer for BungeeCord
 
-[![modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_vector.svg)](https://modrinth.com/plugin/skinsrestorer) [![hangar](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/hangar_vector.svg)](https://hangar.papermc.io/SRTeam/SkinsRestorer)
+This fork of [SkinsRestorer](https://github.com/SkinsRestorer/SkinsRestorer) builds a **BungeeCord proxy plugin for Java 17**. It does not produce a Bukkit/Paper, Velocity, Fabric or NeoForge plugin.
 
-[![documentation](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/ghpages_vector.svg)](https://skinsrestorer.net/docs) [![discord](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg)](https://skinsrestorer.net/discord) [![crowdin](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/translate/crowdin_vector.svg)](https://translate.skinsrestorer.net/)
+## Build and install
 
-# SkinsRestorer
+1. Set `JAVA_HOME` to a JDK 17 installation. From the repository root run `./gradlew :skinsrestorer-bungee:shadowJar` (Windows: `gradlew.bat :skinsrestorer-bungee:shadowJar`). No newer compiler or bytecode downgrader is required.
+2. Copy `build/libs/SkinsRestorer.jar` to the BungeeCord proxy's `plugins/` directory. Replace the old proxy copy rather than installing both. Restart the proxy; use a JVM supported by **both** the proxy itself and this plugin (Java 17 or newer).
+3. Keep player information forwarding configured on your network. The proxy supplies the skin in the login profile. Refreshing an already-connected player, opening the skins GUI and giving skulls still use the SkinsRestorer messaging protocol and need a compatible SkinsRestorer backend plugin. **Do not install this proxy JAR on a backend.** Without a backend listener, reconnect to pick up a changed skin.
 
-**🎨 The most popular skin plugin for Minecraft**
+Use `./gradlew build` for the full build and tests. The optional database integration tests use Docker. The proxy retains the SkinsRestorer API, existing data/configuration and locale resources.
 
-## 📥 How to install? / Installation / Setup
+## Further reading
 
-You can [read on our website](https://skinsrestorer.net/docs/installation) how to
-install SkinsRestorer. Make sure to follow all steps before reporting issues!
-
-## :telescope: Compatibility
-
-![bukkit](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/bukkit_vector.svg) ![spigot](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/spigot_vector.svg) ![paper](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/paper_vector.svg) ![purpur](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/purpur_vector.svg)
-
-![velocity](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/velocity_vector.svg) ![bungeecord](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/bungeecord_vector.svg) ![waterfall](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/waterfall_vector.svg)
-
-![Modrinth Game Versions](https://img.shields.io/modrinth/game-versions/skinsrestorer?style=for-the-badge)
-
-## 🌈 Community
-
-Feel free to join our Discord community server:
-
-[![Discord Banner](https://discord.com/api/guilds/186794372468178944/widget.png?style=banner2)](https://skinsrestorer.net/discord)
-
-## :building_construction: SkinsRestorer API
-
-You can find instructions on how to use the SkinsRestorer API on [our website](https://skinsrestorer.net/docs/development/api).
-
-## :link: Links
-
-- [Modrinth](https://modrinth.com/plugin/skinsrestorer)
-- [SpigotMC](https://www.spigotmc.org/resources/2124)
-- [Hangar](https://hangar.papermc.io/SRTeam/SkinsRestorer)
-- [Jenkins](https://ci.codemc.io/job/SkinsRestorer/job/SkinsRestorer/)
-- [Discord](https://skinsrestorer.net/discord)
-- [Website](https://skinsrestorer.net)
-- [Documentation](https://skinsrestorer.net/docs)
-- [Javadocs](https://jd.skinsrestorer.net)
-- [Crowdin](https://translate.skinsrestorer.net)
-
-## :family: Authors
-
-See [Contributors](https://skinsrestorer.net/contributors) for a list of people that have
-supported this project by contributing.
-
-## Contributing and support
-
-Read [the contribution guide](CONTRIBUTING.md) for development and review.
-Use [the support guide](SUPPORT.md) for questions and issue routing.
+- [Upstream documentation](https://skinsrestorer.net/docs) and [API](https://skinsrestorer.net/docs/development/api)
+- [Upstream contributors](https://skinsrestorer.net/contributors)
+- [Contribution guide](CONTRIBUTING.md) and [license](LICENSE)

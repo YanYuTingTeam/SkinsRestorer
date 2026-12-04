@@ -35,7 +35,15 @@ public final class ConfigHelpers {
 
     public static class CappedIntegerProperty extends TypeBasedProperty<Integer> {
         public CappedIntegerProperty(@NotNull String path, @NotNull Integer defaultValue, Integer min, Integer max) {
-            super(path, defaultValue, new PrimitivePropertyType<>(object -> object instanceof Number num ? Math.clamp(num.intValue(), min, max) : null));
+            super(path, defaultValue, new PrimitivePropertyType<>(object -> object instanceof Number num
+                    ? clamp(num.intValue(), min, max) : null));
+        }
+
+        private static int clamp(int value, int min, int max) {
+            if (min > max) {
+                throw new IllegalArgumentException("min must not exceed max");
+            }
+            return Math.max(min, Math.min(max, value));
         }
     }
 

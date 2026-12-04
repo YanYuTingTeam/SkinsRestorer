@@ -99,10 +99,11 @@ public class SRCommandManager {
                     throw new IllegalArgumentException("Only SRPlayer is supported");
                 },
                 storageRepository);
-        ScheduledExecutorService service = Executors.newSingleThreadScheduledExecutor(Thread.ofPlatform()
-                .daemon()
-                .name("SkinsRestorer-Cooldown-Cleanup")
-                .factory());
+        ScheduledExecutorService service = Executors.newSingleThreadScheduledExecutor(runnable -> {
+            Thread thread = new Thread(runnable, "SkinsRestorer-Cooldown-Cleanup");
+            thread.setDaemon(true);
+            return thread;
+        });
         this.cooldownManager = CooldownManager.cooldownManager(CooldownConfiguration.<SRCommandSender>builder()
                 .repository(cooldownRepository)
                 .addCreationListener((sender, command, instance) ->

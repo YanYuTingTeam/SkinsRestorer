@@ -138,7 +138,7 @@ public final class SoundParser {
         @SuppressWarnings("DynamicRegexReplaceableByCompiledPattern") List<String> split = split(sound.replace(" ", ""), ',');
 
         Record record = new Record();
-        String name = split.getFirst();
+        String name = split.get(0);
         if (!name.isEmpty() && name.charAt(0) == '~') {
             name = name.substring(1);
             record.publicSound(true);

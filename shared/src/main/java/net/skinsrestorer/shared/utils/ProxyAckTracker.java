@@ -64,7 +64,7 @@ public class ProxyAckTracker {
             logger.debug("Backend server '%s' is already marked as broken, skipping state check.".formatted(server));
         } else if (serverNackCounts.compute(server, (key, count) -> count == null ? 1 : count + 1) >= 3) {
             logger.warning(("Backend server '%s' does likely not have SkinsRestorer installed or is not responding to ACK messages. "
-                    + "Please make sure that the server has SkinsRestorer installed and is running the latest version. %s").formatted(server, SRHelpers.DOWNLOAD_URL));
+                    + "Live refresh requires a compatible backend plugin, not the BungeeCord JAR.").formatted(server));
             brokenServers.add(server);
             serverNackCounts.remove(server);
         } else {
@@ -90,8 +90,8 @@ public class ProxyAckTracker {
         if (BuildData.VERSION.equalsIgnoreCase(serverSrVersion)) {
             logger.debug("Backend server '%s' is verified with SkinsRestorer version %s.".formatted(server, serverSrVersion));
         } else {
-            logger.warning("Backend server '%s' is running a different version of SkinsRestorer (%s) than this proxy (%s). Make sure both server and proxy run the latest version of SkinsRestorer. %s"
-                    .formatted(server, serverSrVersion, BuildData.VERSION, SRHelpers.DOWNLOAD_URL));
+            logger.warning("Backend server '%s' is running a different version of SkinsRestorer (%s) than this proxy (%s). Use a backend plugin compatible with this proxy."
+                    .formatted(server, serverSrVersion, BuildData.VERSION));
         }
     }
 }

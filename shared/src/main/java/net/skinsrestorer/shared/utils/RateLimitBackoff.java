@@ -105,7 +105,7 @@ public class RateLimitBackoff {
         }
 
         try {
-            long seconds = Long.parseLong(retryAfterValues.getFirst().trim());
+            long seconds = Long.parseLong(retryAfterValues.get(0).trim());
             if (seconds > 0) {
                 return TimeUnit.SECONDS.toMillis(seconds);
             }

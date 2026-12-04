@@ -33,10 +33,9 @@ public final class SRBootstrapper {
             Consumer<Runnable> shutdownHookConsumer,
             List<PlatformClass<?>> platformRegister,
             SRPlatformLogger isrLogger, boolean loggerColor,
-            Class<? extends SRPlatformAdapter> adapterClass,
-            Class<?> srPlatformClass,
+            Class<? extends SRProxyAdapter> adapterClass,
             Path dataFolder,
-            Class<? extends SRPlatformInit> initClass) {
+            Class<? extends SRProxyPlatformInit> initClass) {
         SRPlugin srPlugin = null;
         try {
             Injector injector = SRHelpers.createInjector();
@@ -45,16 +44,11 @@ public final class SRBootstrapper {
 
             injector.register(SRLogger.class, new SRLogger(isrLogger, loggerColor));
 
-            SRPlatformAdapter adapter = injector.getSingleton(adapterClass);
+            SRProxyAdapter adapter = injector.getSingleton(adapterClass);
             injector.register(SRPlatformAdapter.class, adapter);
-            if (adapter instanceof SRServerAdapter serverAdapter) {
-                injector.register(SRServerAdapter.class, serverAdapter);
-            } else if (adapter instanceof SRProxyAdapter proxyAdapter) {
-                injector.register(SRProxyAdapter.class, proxyAdapter);
-            }
+            injector.register(SRProxyAdapter.class, adapter);
 
             srPlugin = new SRPlugin(injector, dataFolder);
-            injector.getSingleton(srPlatformClass);
 
             // Allow a platform to call plugin shutdown
             shutdownHookConsumer.accept(srPlugin::shutdown);

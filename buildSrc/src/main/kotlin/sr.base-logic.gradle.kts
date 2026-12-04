@@ -25,7 +25,6 @@ rewrite {
     activeRecipe("org.openrewrite.staticanalysis.JavaApiBestPractices")
     activeRecipe("org.openrewrite.java.testing.junit5.JUnit5BestPractices")
     activeRecipe("org.openrewrite.java.testing.cleanup.BestPractices")
-    activeRecipe("org.openrewrite.java.migrate.UpgradeToJava21")
     isExportDatatables = true
 }
 
@@ -33,11 +32,11 @@ dependencies {
     api("org.jetbrains:annotations:26.1.0")
     compileOnly("com.github.spotbugs:spotbugs-annotations:4.10.5")
 
-    errorprone("com.google.errorprone:error_prone_core:2.53.0")
+    // Error Prone 2.43+ requires javac 21.
+    errorprone("com.google.errorprone:error_prone_core:2.42.0")
     spotbugs("com.github.spotbugs:spotbugs:4.10.5")
 
     rewrite("org.openrewrite.recipe:rewrite-static-analysis:2.41.1")
-    rewrite("org.openrewrite.recipe:rewrite-migrate-java:3.42.1")
     rewrite("org.openrewrite.recipe:rewrite-rewrite:0.30.0")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -74,9 +73,7 @@ tasks {
 
         filesMatching(
             listOf(
-                "plugin.yml",
                 "bungee.yml",
-                "velocity-plugin.json",
                 "skinsrestorer-build-data.properties"
             )
         ) {
@@ -100,6 +97,9 @@ tasks {
         options.encoding = Charsets.UTF_8.name()
         (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet")
     }
+    withType<JavaCompile>().configureEach {
+        options.release.set(17)
+    }
     compileJava {
         options.errorprone {
             disableWarningsInGeneratedCode = true
@@ -119,7 +119,7 @@ tasks {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(17)
     }
     withJavadocJar()
     withSourcesJar()

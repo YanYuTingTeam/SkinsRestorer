@@ -22,7 +22,6 @@ import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.skinsrestorer.shared.log.JavaLoggerImpl;
 import net.skinsrestorer.shared.plugin.SRBootstrapper;
-import net.skinsrestorer.shared.plugin.SRProxyPlugin;
 
 import java.util.List;
 
@@ -43,7 +42,6 @@ public class SRBungeeBootstrap extends Plugin {
                 new JavaLoggerImpl(proxy.getLogger()::info, proxy.getLogger()),
                 true,
                 SRBungeeAdapter.class,
-                SRProxyPlugin.class,
                 getDataFolder().toPath(),
                 SRBungeeInit.class
         );

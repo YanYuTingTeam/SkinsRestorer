@@ -21,7 +21,6 @@ import ch.jalu.configme.SettingsManager;
 import ch.jalu.configme.SettingsManagerImpl;
 import ch.jalu.configme.configurationdata.ConfigurationData;
 import ch.jalu.configme.properties.Property;
-import ch.jalu.injector.Injector;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
@@ -38,7 +37,6 @@ import net.skinsrestorer.shared.info.PlatformInfo;
 import net.skinsrestorer.shared.log.SRLogger;
 import net.skinsrestorer.shared.plugin.SRPlatformAdapter;
 import net.skinsrestorer.shared.plugin.SRPlugin;
-import net.skinsrestorer.shared.plugin.SRServerPlugin;
 
 import javax.inject.Inject;
 import java.io.IOException;
@@ -74,7 +72,6 @@ public class DumpService {
     private final SRLogger logger;
     private final SRPlugin plugin;
     private final SRPlatformAdapter adapter;
-    private final Injector injector;
     private final HttpClient httpClient;
     private final SettingsManager settingsManager;
     private final Gson gson = new GsonBuilder()
@@ -82,14 +79,6 @@ public class DumpService {
             .create();
 
     public Optional<String> dump() throws IOException, DataRequestException {
-        Boolean proxyMode;
-        SRServerPlugin serverPlugin = injector.getIfAvailable(SRServerPlugin.class);
-        if (serverPlugin == null) {
-            proxyMode = null;
-        } else {
-            proxyMode = serverPlugin.isProxyMode();
-        }
-
         ConfigurationData configurationData = DATA_EXTRACTOR.apply(settingsManager);
         JsonObject configMap = new JsonObject();
         for (Property<?> key : configurationData.getProperties()) {
@@ -115,20 +104,15 @@ public class DumpService {
             jsonObject.add(keyName, gson.toJsonTree(configurationData.getValue(key)));
         }
 
-        DumpInfo.PluginInfo.StorageType storageType;
-        if (proxyMode != null && proxyMode) {
-            storageType = DumpInfo.PluginInfo.StorageType.NONE;
-        } else {
-            DatabaseConfig.DatabaseType databaseType = settingsManager.getProperty(DatabaseConfig.DATABASE_TYPE);
-            storageType = switch (databaseType) {
-                case FILE -> DumpInfo.PluginInfo.StorageType.FILE;
-                case MYSQL -> DumpInfo.PluginInfo.StorageType.MYSQL;
-                case POSTGRESQL -> DumpInfo.PluginInfo.StorageType.POSTGRESQL;
-            };
-        }
+        DatabaseConfig.DatabaseType databaseType = settingsManager.getProperty(DatabaseConfig.DATABASE_TYPE);
+        DumpInfo.PluginInfo.StorageType storageType = switch (databaseType) {
+            case FILE -> DumpInfo.PluginInfo.StorageType.FILE;
+            case MYSQL -> DumpInfo.PluginInfo.StorageType.MYSQL;
+            case POSTGRESQL -> DumpInfo.PluginInfo.StorageType.POSTGRESQL;
+        };
 
         DumpInfo.PluginInfo pluginInfo = new DumpInfo.PluginInfo(
-                proxyMode,
+                null, // Backend-only proxy-mode flag
                 storageType,
                 configMap
         );

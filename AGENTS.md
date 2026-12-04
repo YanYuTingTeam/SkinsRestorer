@@ -36,7 +36,7 @@
 
 ### General
 
-- **Language**: Java 25
+- **Language**: Java 17
 - **Indentation**: 4 spaces (no tabs)
 - **Line length**: 120 characters maximum
 - **Encoding**: UTF-8
@@ -70,7 +70,7 @@
 
 ### Testing
 
-- Use JUnit 5 with Mockito for unit tests
+- Use JUnit Jupiter with Mockito for unit tests
 - Use TestContainers for integration tests
 - Follow naming pattern: `*Test.java` for unit tests
 - Use SRExtension for shared test setup

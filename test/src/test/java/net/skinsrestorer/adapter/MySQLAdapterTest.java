@@ -38,9 +38,9 @@ import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-import java.nio.file.Path;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
@@ -123,23 +123,23 @@ public class MySQLAdapterTest {
 
             AdapterHelper.testAdapter(adapter);
         });
-        packagedDriverRunsOnJava8(database);
+        packagedDriverRunsOnJava17(database);
     }
 
-    private void packagedDriverRunsOnJava8(JdbcDatabaseContainer<?> database) throws Exception {
-        String classpath = System.getProperty("skinsrestorer.java8ProbeClasspath") + File.pathSeparator
+    private void packagedDriverRunsOnJava17(JdbcDatabaseContainer<?> database) throws Exception {
+        String classpath = System.getProperty("skinsrestorer.driverProbeClasspath") + File.pathSeparator
                 + System.getProperty("skinsrestorer.packagedPlugin");
         Process process = new ProcessBuilder(
-                System.getProperty("skinsrestorer.java8Executable"), "-cp", classpath,
-                "net.skinsrestorer.adapter.Java8DriverProbe",
+                ProcessHandle.current().info().command().orElseThrow(), "-cp", classpath,
+                "net.skinsrestorer.adapter.PackagedDriverProbe",
                 database.getJdbcUrl().replace("jdbc:mysql:", "jdbc:mariadb:"), database.getUsername(), database.getPassword())
                 .redirectErrorStream(true).start();
         boolean finished = process.waitFor(60, TimeUnit.SECONDS);
         if (!finished) process.destroyForcibly();
-        assertTrue(finished, "Packaged Java 8 driver timed out");
+        assertTrue(finished, "Packaged Java 17 driver timed out");
         String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         assertEquals(0, process.exitValue(), output);
-        assertTrue(output.contains("passes on Java 1.8."), output);
+        assertTrue(output.contains("passes on Java 17"), output);
     }
 
 }

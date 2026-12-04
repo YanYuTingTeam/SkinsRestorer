@@ -4,7 +4,7 @@ plugins {
 
 spotless {
     java {
-        target("**/net/skinsrestorer/**")
+        target("src/*/java/**/*.java")
 
         trimTrailingWhitespace()
         leadingTabsToSpaces(4)

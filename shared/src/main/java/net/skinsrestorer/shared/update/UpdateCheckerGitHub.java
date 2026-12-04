@@ -17,7 +17,6 @@
  */
 package net.skinsrestorer.shared.update;
 
-import ch.jalu.injector.Injector;
 import lombok.RequiredArgsConstructor;
 import net.skinsrestorer.api.exception.DataRequestException;
 import net.skinsrestorer.api.semver.SemanticVersion;
@@ -27,7 +26,6 @@ import net.skinsrestorer.shared.connections.http.HttpResponse;
 import net.skinsrestorer.shared.exception.DataRequestExceptionShared;
 import net.skinsrestorer.shared.log.SRLogger;
 import net.skinsrestorer.shared.plugin.SRPlugin;
-import net.skinsrestorer.shared.plugin.SRServerPlugin;
 import net.skinsrestorer.shared.update.model.GitHubAssetInfo;
 import net.skinsrestorer.shared.update.model.GitHubReleaseInfo;
 import net.skinsrestorer.shared.utils.SRHelpers;
@@ -44,12 +42,11 @@ import java.util.Optional;
  */
 @RequiredArgsConstructor(onConstructor_ = @Inject)
 public class UpdateCheckerGitHub {
-    private static final URI RELEASES_URL_LATEST = URI.create("https://api.github.com/repos/SkinsRestorer/SkinsRestorer/releases/latest");
+    private static final URI RELEASES_URL_LATEST = URI.create("https://api.github.com/repos/YanYuTingTeam/SkinsRestorer/releases/latest");
     private static final String JAR_ASSET_NAME = "SkinsRestorer.jar";
     private static final String LOG_ROW = "§a----------------------------------------------";
     private final SRLogger logger;
     private final SRPlugin plugin;
-    private final Injector injector;
     private final HttpClient httpClient;
     private boolean updateDownloaded;
     private boolean hasPrintedUpdateAvailableBanner;
@@ -72,6 +69,10 @@ public class UpdateCheckerGitHub {
                     HttpClient.HttpMethod.GET,
                     Collections.emptyMap(),
                     90_000);
+            if (response.statusCode() == 404) {
+                logger.debug("No published BungeeCord release is available yet.");
+                return;
+            }
             if (response.statusCode() != 200) {
                 throw new DataRequestExceptionShared("GitHub error: %d".formatted(response.statusCode()));
             }
@@ -132,7 +133,7 @@ public class UpdateCheckerGitHub {
 
     public void printUpdateAvailable(UpdateCause cause, String newVersion, boolean updateDownloader) {
         if (hasPrintedUpdateAvailableBanner) {
-            logger.info("§bA new version of SkinsRestorer (§a%s§b) is available: §a%s/version/%s".formatted(newVersion, SRHelpers.DOWNLOAD_URL, newVersion));
+            logger.info("§bA new version of SkinsRestorer (§a%s§b) is available: §a%s/tag/%s".formatted(newVersion, SRHelpers.DOWNLOAD_URL, newVersion));
         } else {
             hasPrintedUpdateAvailableBanner = true;
             printHeader(cause);
@@ -142,7 +143,7 @@ public class UpdateCheckerGitHub {
                 logger.info("§b    A new version (§a%s§b) is available! Downloading update...".formatted(newVersion));
             } else {
                 logger.info("§b    A new version (§a%s§b) is available!".formatted(newVersion));
-                logger.info("§e    %s/version/%s".formatted(SRHelpers.DOWNLOAD_URL, newVersion));
+                logger.info("§e    %s/tag/%s".formatted(SRHelpers.DOWNLOAD_URL, newVersion));
             }
             printFooter();
         }
@@ -156,15 +157,6 @@ public class UpdateCheckerGitHub {
 
         if (cause.isError()) {
             logger.info("§a    |    §cError Mode§a    |");
-        } else {
-            SRServerPlugin serverPlugin = injector.getIfAvailable(SRServerPlugin.class);
-            if (serverPlugin != null) {
-                if (serverPlugin.isProxyMode()) {
-                    logger.info("§a    |     §eProxy Mode§a    |");
-                } else {
-                    logger.info("§a    |  §9§n§lStandalone Mode§r§a  |");
-                }
-            }
         }
         logger.info("§a    +===================+");
         logger.info(LOG_ROW);

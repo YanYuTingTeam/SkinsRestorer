@@ -19,10 +19,8 @@ package net.skinsrestorer.shared.utils;
 
 import ch.jalu.configme.SettingsManager;
 import ch.jalu.configme.properties.Property;
-import ch.jalu.injector.Injector;
 import lombok.RequiredArgsConstructor;
 import net.skinsrestorer.shared.config.*;
-import net.skinsrestorer.shared.plugin.SRServerPlugin;
 
 import javax.inject.Inject;
 import java.lang.reflect.Field;
@@ -33,7 +31,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 @RequiredArgsConstructor(onConstructor_ = @Inject)
 public class MetricsCounter {
     private final SettingsManager settings;
-    private final Injector injector;
     private final SettingsManager settingsManager;
     private final Map<Service, AtomicInteger> serviceMap = new EnumMap<>(Service.class);
     private final Map<CommandType, AtomicInteger> commandeMap = new EnumMap<>(CommandType.class);
@@ -41,16 +38,6 @@ public class MetricsCounter {
     public String usesMySQL() {
         DatabaseConfig.DatabaseType databaseType = settingsManager.getProperty(DatabaseConfig.DATABASE_TYPE);
         return String.valueOf(databaseType == DatabaseConfig.DatabaseType.MYSQL);
-    }
-
-    public String isProxyMode() {
-        SRServerPlugin serverPlugin = injector.getIfAvailable(SRServerPlugin.class);
-
-        if (serverPlugin == null) {
-            return null;
-        }
-
-        return String.valueOf(serverPlugin.isProxyMode());
     }
 
     public Map<String, Map<String, Integer>> pluginConfig() {

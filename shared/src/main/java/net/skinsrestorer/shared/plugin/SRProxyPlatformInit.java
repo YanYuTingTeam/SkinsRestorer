@@ -17,6 +17,21 @@
  */
 package net.skinsrestorer.shared.plugin;
 
-public non-sealed interface SRProxyPlatformInit extends SRPlatformInit {
+public interface SRProxyPlatformInit {
     void initMessageChannel();
+
+    default void checkPluginSupport() {
+    }
+
+    void initSkinApplier();
+
+    void initLoginProfileListener();
+
+    void initAdminInfoListener();
+
+    default void prePlatformInit() {
+    }
+
+    default void placeholderSetupHook() {
+    }
 }

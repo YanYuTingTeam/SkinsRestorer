@@ -43,7 +43,6 @@ import net.skinsrestorer.shared.connections.RecommendationsState;
 import net.skinsrestorer.shared.connections.ServiceCheckerService;
 import net.skinsrestorer.shared.exception.InitializeException;
 import net.skinsrestorer.shared.floodgate.FloodgateUtil;
-import net.skinsrestorer.shared.log.SRChatColor;
 import net.skinsrestorer.shared.log.SRLogger;
 import net.skinsrestorer.shared.storage.CacheStorageImpl;
 import net.skinsrestorer.shared.storage.PlayerStorageImpl;
@@ -122,11 +121,6 @@ public class SRPlugin {
         if (!settings.getProperty(CommandConfig.DISABLE_GUI_COMMAND)) {
             manager.registerCommand(injector.newInstance(GUICommand.class));
         }
-    }
-
-    public void initProxyCommands() {
-        SRCommandManager manager = injector.getSingleton(SRCommandManager.class);
-        manager.registerCommand(injector.newInstance(SRProxyCommand.class));
     }
 
     public void loadConfig() {
@@ -317,7 +311,6 @@ public class SRPlugin {
 
         MetricsCounter metricsCounter = injector.getSingleton(MetricsCounter.class);
         metrics.addCustomChart(new SimplePie("uses_mysql", metricsCounter::usesMySQL));
-        metrics.addCustomChart(new SimplePie("proxy_mode", metricsCounter::isProxyMode));
         metrics.addCustomChart(new DrilldownPie("plugin_config", metricsCounter::pluginConfig));
         metrics.addCustomChart(new AdvancedPie("skin_command", metricsCounter::skinCommand));
         for (MetricsCounter.Service service : MetricsCounter.Service.values()) {
@@ -325,15 +318,12 @@ public class SRPlugin {
         }
     }
 
-    public void startup(Class<? extends SRPlatformInit> initClass) throws Exception {
+    public void startup(Class<? extends SRProxyPlatformInit> initClass) throws Exception {
         if (Boolean.getBoolean(LOADED_PROPERTY)) {
             logger.severe("SkinsRestorer was already loaded in this JVM. You must've used a plugin like PlugMan to reload it. This is not supported and will cause issues with the plugin! Please restart your server to reload the plugin properly.");
         } else {
             System.setProperty(LOADED_PROPERTY, "true");
         }
-
-        SRServerPlugin serverPlugin = injector.getIfAvailable(SRServerPlugin.class);
-        SRProxyPlugin proxyPlugin = injector.getIfAvailable(SRProxyPlugin.class);
 
         // Load config (Also configures logger)
         loadConfig();
@@ -343,11 +333,6 @@ public class SRPlugin {
         }
 
         injector.getSingleton(EventBusImpl.class);
-
-        if (serverPlugin != null) {
-            // Check if we are running in proxy mode
-            serverPlugin.checkProxyMode();
-        }
 
         moveOldFiles();
         loadLocales();
@@ -360,51 +345,25 @@ public class SRPlugin {
         injector.register(SkinStorage.class, injector.getSingleton(SkinStorageImpl.class));
         injector.register(PlayerStorage.class, injector.getSingleton(PlayerStorageImpl.class));
 
-        SRPlatformInit platformInit = injector.newInstance(initClass);
+        SRProxyPlatformInit platformInit = injector.newInstance(initClass);
         platformInit.checkPluginSupport();
 
         platformInit.initSkinApplier();
 
         platformInit.prePlatformInit();
 
-        if (serverPlugin != null) {
-            serverPlugin.startupPlatform((SRServerPlatformInit) platformInit);
-        } else if (proxyPlugin != null) {
-            proxyPlugin.startupPlatform((SRProxyPlatformInit) platformInit);
-        } else {
-            throw new IllegalStateException("No platform class available!");
-        }
+        injector.getSingleton(SRProxyPlugin.class).startupPlatform(platformInit);
 
         injector.getSingleton(RecommendationsState.class).scheduleRecommendations();
 
-        runJavaCheck();
-
         initUpdateCheck(UpdateCheckInit.InitCause.STARTUP);
 
-        if (serverPlugin == null || !serverPlugin.isProxyMode()) {
-            adapter.runAsync(this::runServiceCheck);
-        }
+        adapter.runAsync(this::runServiceCheck);
     }
 
     public void registerFloodgate() {
         if (ReflectionUtil.classExists("org.geysermc.floodgate.api.FloodgateApi")) {
             FloodgateUtil.registerListener(injector);
-        }
-    }
-
-    private void runJavaCheck() {
-        try {
-            int version = SRHelpers.getJavaVersion();
-            if (version < 17) {
-                logger.warning(SRChatColor.YELLOW + "You are running an outdated Java version, please update it to at least Java 21 (your version is %d).".formatted(version));
-                logger.warning(SRChatColor.YELLOW + "SkinsRestorer no longer officially supports this version of Java, you are currently using an unsupported compatibility build.");
-                logger.warning(SRChatColor.YELLOW + "You can still use the plugin, but you may encounter issues that are not present in newer versions of Java.");
-            } else if (version < 21) {
-                logger.warning(SRChatColor.YELLOW + "Please update your Java runtime to at least Java 21 (your version is %d).".formatted(version));
-                logger.warning(SRChatColor.YELLOW + "At some point in the future, SkinsRestorer will no longer be compatible with this version of Java.");
-            }
-        } catch (Exception e) {
-            logger.warning("Failed to parse Java version.", e);
         }
     }
 

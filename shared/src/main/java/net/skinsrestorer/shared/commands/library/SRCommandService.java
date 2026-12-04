@@ -18,7 +18,6 @@
 package net.skinsrestorer.shared.commands.library;
 
 import ch.jalu.configme.SettingsManager;
-import ch.jalu.injector.Injector;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.skinsrestorer.api.exception.DataRequestException;
@@ -28,7 +27,6 @@ import net.skinsrestorer.shared.connections.DumpService;
 import net.skinsrestorer.shared.connections.ServiceCheckerService;
 import net.skinsrestorer.shared.log.SRLogger;
 import net.skinsrestorer.shared.plugin.SRPlatformAdapter;
-import net.skinsrestorer.shared.plugin.SRServerPlugin;
 import net.skinsrestorer.shared.subjects.SRCommandSender;
 import net.skinsrestorer.shared.subjects.messages.ComponentHelper;
 import net.skinsrestorer.shared.subjects.messages.Message;
@@ -39,7 +37,6 @@ import java.util.Optional;
 
 /**
  * Shared command logic for /sr status and /sr dump commands.
- * Used by both SRCommand (full mode) and SRProxyCommand (proxy mode).
  */
 @RequiredArgsConstructor(onConstructor_ = @Inject)
 public class SRCommandService {
@@ -48,7 +45,6 @@ public class SRCommandService {
     private final SettingsManager settings;
     private final SRLogger logger;
     private final DumpService dumpService;
-    private final Injector injector;
 
     public void executeStatus(SRCommandSender sender) {
         sender.sendMessage(Message.ADMINCOMMAND_STATUS_CHECKING);
@@ -83,11 +79,6 @@ public class SRCommandService {
         sender.sendMessage(Message.DIVIDER);
         sender.sendMessage(Message.ADMINCOMMAND_STATUS_SUMMARY_VERSION, Placeholder.parsed("version", BuildData.VERSION));
         sender.sendMessage(Message.ADMINCOMMAND_STATUS_SUMMARY_SERVER, Placeholder.parsed("version", adapter.getPlatformVersion()));
-
-        SRServerPlugin serverPlugin = injector.getIfAvailable(SRServerPlugin.class);
-        if (serverPlugin != null) {
-            sender.sendMessage(Message.ADMINCOMMAND_STATUS_SUMMARY_PROXYMODE, Placeholder.parsed("proxy_mode", Boolean.toString(serverPlugin.isProxyMode())));
-        }
 
         sender.sendMessage(Message.ADMINCOMMAND_STATUS_SUMMARY_COMMIT, Placeholder.parsed("hash", BuildData.COMMIT_SHORT));
         sender.sendMessage(Message.DIVIDER);

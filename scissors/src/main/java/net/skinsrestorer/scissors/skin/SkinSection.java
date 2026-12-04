@@ -79,47 +79,47 @@ public enum SkinSection {
     LEFT_LEG_BASE_BACK(28, 52, 4, 12, SkinTag.LEFT_LEG_BASE, SkinTag.BACK),
     // Left arm base
     LEFT_ARM_BASE_TOP(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(36, 48, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(36, 48, 3, 4);
+        case CLASSIC -> new RectangleSection(36, 48, 4, 4);
+        case SLIM -> new RectangleSection(36, 48, 3, 4);
     }), SkinTag.LEFT_ARM_BASE, SkinTag.TOP),
     LEFT_ARM_BASE_BOTTOM(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(40, 48, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(39, 48, 3, 4);
+        case CLASSIC -> new RectangleSection(40, 48, 4, 4);
+        case SLIM -> new RectangleSection(39, 48, 3, 4);
     }), SkinTag.LEFT_ARM_BASE, SkinTag.BOTTOM),
     LEFT_ARM_BASE_LEFT(32, 52, 4, 12, SkinTag.LEFT_ARM_BASE, SkinTag.LEFT),
     LEFT_ARM_BASE_FRONT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(36, 52, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(36, 52, 3, 12);
+        case CLASSIC -> new RectangleSection(36, 52, 4, 12);
+        case SLIM -> new RectangleSection(36, 52, 3, 12);
     }), SkinTag.LEFT_ARM_BASE, SkinTag.FRONT),
     LEFT_ARM_BASE_RIGHT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(40, 52, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(39, 52, 4, 12);
+        case CLASSIC -> new RectangleSection(40, 52, 4, 12);
+        case SLIM -> new RectangleSection(39, 52, 4, 12);
     }), SkinTag.LEFT_ARM_BASE, SkinTag.RIGHT),
     LEFT_ARM_BASE_BACK(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(44, 52, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(43, 52, 3, 12);
+        case CLASSIC -> new RectangleSection(44, 52, 4, 12);
+        case SLIM -> new RectangleSection(43, 52, 3, 12);
     }), SkinTag.LEFT_ARM_BASE, SkinTag.BACK),
     // Left arm overlay
     LEFT_ARM_OVERLAY_TOP(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(52, 48, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(52, 48, 3, 4);
+        case CLASSIC -> new RectangleSection(52, 48, 4, 4);
+        case SLIM -> new RectangleSection(52, 48, 3, 4);
     }), SkinTag.LEFT_ARM_OVERLAY, SkinTag.TOP),
     LEFT_ARM_OVERLAY_BOTTOM(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(56, 48, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(55, 48, 3, 4);
+        case CLASSIC -> new RectangleSection(56, 48, 4, 4);
+        case SLIM -> new RectangleSection(55, 48, 3, 4);
     }), SkinTag.LEFT_ARM_OVERLAY, SkinTag.BOTTOM),
     LEFT_ARM_OVERLAY_LEFT(48, 52, 4, 12, SkinTag.LEFT_ARM_OVERLAY, SkinTag.LEFT),
     LEFT_ARM_OVERLAY_FRONT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(52, 52, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(52, 52, 3, 12);
+        case CLASSIC -> new RectangleSection(52, 52, 4, 12);
+        case SLIM -> new RectangleSection(52, 52, 3, 12);
     }), SkinTag.LEFT_ARM_OVERLAY, SkinTag.FRONT),
     LEFT_ARM_OVERLAY_RIGHT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(56, 52, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(55, 52, 4, 12);
+        case CLASSIC -> new RectangleSection(56, 52, 4, 12);
+        case SLIM -> new RectangleSection(55, 52, 4, 12);
     }), SkinTag.LEFT_ARM_OVERLAY, SkinTag.RIGHT),
     LEFT_ARM_OVERLAY_BACK(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(60, 52, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(59, 52, 3, 12);
+        case CLASSIC -> new RectangleSection(60, 52, 4, 12);
+        case SLIM -> new RectangleSection(59, 52, 3, 12);
     }), SkinTag.LEFT_ARM_OVERLAY, SkinTag.BACK),
     // Torso base
     TORSO_BASE_TOP(20, 16, 8, 4, SkinTag.TORSO_BASE, SkinTag.TOP),
@@ -137,47 +137,47 @@ public enum SkinSection {
     TORSO_OVERLAY_BACK(36, 36, 8, 12, SkinTag.TORSO_OVERLAY, SkinTag.BACK),
     // Right arm base
     RIGHT_ARM_BASE_TOP(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(44, 16, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(44, 16, 3, 4);
+        case CLASSIC -> new RectangleSection(44, 16, 4, 4);
+        case SLIM -> new RectangleSection(44, 16, 3, 4);
     }), SkinTag.RIGHT_ARM_BASE, SkinTag.TOP),
     RIGHT_ARM_BASE_BOTTOM(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(48, 16, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(47, 16, 3, 4);
+        case CLASSIC -> new RectangleSection(48, 16, 4, 4);
+        case SLIM -> new RectangleSection(47, 16, 3, 4);
     }), SkinTag.RIGHT_ARM_BASE, SkinTag.BOTTOM),
     RIGHT_ARM_BASE_LEFT(40, 20, 4, 12, SkinTag.RIGHT_ARM_BASE, SkinTag.LEFT),
     RIGHT_ARM_BASE_FRONT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(44, 20, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(44, 20, 3, 12);
+        case CLASSIC -> new RectangleSection(44, 20, 4, 12);
+        case SLIM -> new RectangleSection(44, 20, 3, 12);
     }), SkinTag.RIGHT_ARM_BASE, SkinTag.FRONT),
     RIGHT_ARM_BASE_RIGHT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(48, 20, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(47, 20, 4, 12);
+        case CLASSIC -> new RectangleSection(48, 20, 4, 12);
+        case SLIM -> new RectangleSection(47, 20, 4, 12);
     }), SkinTag.RIGHT_ARM_BASE, SkinTag.RIGHT),
     RIGHT_ARM_BASE_BACK(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(52, 20, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(51, 20, 3, 12);
+        case CLASSIC -> new RectangleSection(52, 20, 4, 12);
+        case SLIM -> new RectangleSection(51, 20, 3, 12);
     }), SkinTag.RIGHT_ARM_BASE, SkinTag.BACK),
     // Right arm overlay
     RIGHT_ARM_OVERLAY_TOP(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(44, 32, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(44, 32, 3, 4);
+        case CLASSIC -> new RectangleSection(44, 32, 4, 4);
+        case SLIM -> new RectangleSection(44, 32, 3, 4);
     }), SkinTag.RIGHT_ARM_OVERLAY, SkinTag.TOP),
     RIGHT_ARM_OVERLAY_BOTTOM(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(48, 32, 4, 4);
-        case SkinVariant.SLIM -> new RectangleSection(47, 32, 3, 4);
+        case CLASSIC -> new RectangleSection(48, 32, 4, 4);
+        case SLIM -> new RectangleSection(47, 32, 3, 4);
     }), SkinTag.RIGHT_ARM_OVERLAY, SkinTag.BOTTOM),
     RIGHT_ARM_OVERLAY_LEFT(40, 36, 4, 12, SkinTag.RIGHT_ARM_OVERLAY, SkinTag.LEFT),
     RIGHT_ARM_OVERLAY_FRONT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(44, 36, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(44, 36, 3, 12);
+        case CLASSIC -> new RectangleSection(44, 36, 4, 12);
+        case SLIM -> new RectangleSection(44, 36, 3, 12);
     }), SkinTag.RIGHT_ARM_OVERLAY, SkinTag.FRONT),
     RIGHT_ARM_OVERLAY_RIGHT(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(48, 36, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(47, 36, 4, 12);
+        case CLASSIC -> new RectangleSection(48, 36, 4, 12);
+        case SLIM -> new RectangleSection(47, 36, 4, 12);
     }), SkinTag.RIGHT_ARM_OVERLAY, SkinTag.RIGHT),
     RIGHT_ARM_OVERLAY_BACK(MapHelpers.mapped(SkinVariant.class, variant -> switch (variant) {
-        case SkinVariant.CLASSIC -> new RectangleSection(52, 36, 4, 12);
-        case SkinVariant.SLIM -> new RectangleSection(51, 36, 3, 12);
+        case CLASSIC -> new RectangleSection(52, 36, 4, 12);
+        case SLIM -> new RectangleSection(51, 36, 3, 12);
     }), SkinTag.RIGHT_ARM_OVERLAY, SkinTag.BACK);
 
     public static final SkinSection[] VALUES = SkinSection.values();

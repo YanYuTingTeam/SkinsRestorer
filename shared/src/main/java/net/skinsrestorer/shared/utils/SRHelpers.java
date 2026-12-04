@@ -49,13 +49,12 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
-import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public final class SRHelpers {
     public static final String MESSAGE_CHANNEL = "sr:messagechannel";
     private static final String NAMEMC_IMG_URL = "https://s.namemc.com/i/%s.png";
-    public static final String DOWNLOAD_URL = "https://modrinth.com/plugin/skinsrestorer";
+    public static final String DOWNLOAD_URL = "https://github.com/YanYuTingTeam/SkinsRestorer/releases";
 
     private SRHelpers() {
     }
@@ -310,9 +309,6 @@ public final class SRHelpers {
         }
     }
 
-    public static void mustSupply(Supplier<Runnable> supplier) {
-        supplier.get().run();
-    }
 
     public static Injector createInjector() {
         return new InjectorBuilder()
