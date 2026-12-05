@@ -270,12 +270,10 @@ class OutboundHttpTest {
     }
 
     @Test
-    void defaultAndUpdateChecksKeepSystemTransport() {
+    void disabledOutboundRoutingKeepsSystemTransport() {
         settings.setProperty(APIConfig.OUTBOUND_BIND_IP, "not an IP");
         // Only our custom transport trusts the local test certificate, not the JVM transport.
         assertThrows(SSLException.class, () -> get(origin("/")));
-        settings.setProperty(APIConfig.OUTBOUND_ENABLED, true);
-        assertThrows(SSLException.class, () -> http.getWithSystemRoute(origin("/"), "sr-test", 4_000));
         assertTrue(peers.isEmpty());
     }
 

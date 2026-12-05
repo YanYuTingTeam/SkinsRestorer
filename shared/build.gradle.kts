@@ -41,16 +41,3 @@ dependencies {
 
     api(libs.bundles.adventure.shared)
 }
-
-// Keep the Crowdin sources in sync with upstream, but point packaged update notices at this distribution.
-tasks.processResources {
-    filteringCharset = "UTF-8"
-    filesMatching("locales/*.json") {
-        filter { line ->
-            if ("\"skinsrestorer.outdated\"" in line) {
-                line.replace("https://modrinth.com/plugin/skinsrestorer", "https://github.com/YanYuTingTeam/SkinsRestorer/releases")
-                    .replace("Modrinth", "GitHub")
-            } else line
-        }
-    }
-}

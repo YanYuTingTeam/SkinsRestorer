@@ -86,17 +86,6 @@ public class HttpClient implements AutoCloseable {
     public HttpResponse execute(URI uri, RequestBody requestBody, HttpType accepts,
                                 String userAgent, HttpMethod method,
                                 Map<String, String> headers, int timeout) throws IOException {
-        return send(uri, requestBody, accepts, userAgent, method, headers, timeout, true);
-    }
-
-    /** Update checks are not player/API requests; preserve the JVM's existing route. */
-    public HttpResponse getWithSystemRoute(URI uri, String userAgent, int timeout) throws IOException {
-        return send(uri, null, HttpType.JSON, userAgent, HttpMethod.GET, Map.of(), timeout, false);
-    }
-
-    private HttpResponse send(URI uri, RequestBody requestBody, HttpType accepts, String userAgent,
-                              HttpMethod method, Map<String, String> headers, int timeout, boolean allowCustomRoute)
-            throws IOException {
         if (settings.getProperty(AdvancedConfig.NO_CONNECTIONS)) {
             throw new IOException("Connections are disabled.");
         }
@@ -116,7 +105,7 @@ public class HttpClient implements AutoCloseable {
             body = requestBody.body().getBytes(StandardCharsets.UTF_8);
         }
 
-        OutboundRoute route = allowCustomRoute ? OutboundRoute.configured(settings) : null;
+        OutboundRoute route = OutboundRoute.configured(settings);
         HttpResponse response = route == null ? executeDefault(uri.toURL(), method, requestHeaders, body, timeout)
                 : routed.execute(uri, method, requestHeaders, body, timeout, route);
 

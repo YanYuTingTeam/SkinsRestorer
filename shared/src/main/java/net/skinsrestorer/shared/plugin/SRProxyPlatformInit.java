@@ -27,8 +27,6 @@ public interface SRProxyPlatformInit {
 
     void initLoginProfileListener();
 
-    void initAdminInfoListener();
-
     default void prePlatformInit() {
     }
 

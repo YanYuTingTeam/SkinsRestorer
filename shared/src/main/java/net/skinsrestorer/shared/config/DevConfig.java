@@ -32,12 +32,6 @@ public class DevConfig implements SettingsHolder {
     public void registerComments(CommentsConfiguration conf) {
         conf.setComment("dev",
                 "\n",
-                "Update settings",
-                "WARNING: Outdated versions do not receive support and can contain known security problems.",
-                "\n",
-                "To disable all automatic updates, create this file:",
-                "./plugins/SkinsRestorer/noautoupdate.txt",
-                "\n",
                 "\n################",
                 "\n# Developer options #",
                 "\n################",

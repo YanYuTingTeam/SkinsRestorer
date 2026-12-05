@@ -10,6 +10,8 @@ This fork of [SkinsRestorer](https://github.com/SkinsRestorer/SkinsRestorer) bui
 
 Use `./gradlew build` for the full build and tests. The optional database integration tests use Docker. The proxy retains the SkinsRestorer API, existing data/configuration and locale resources.
 
+This fork does not check for plugin updates. Replace the JAR manually to upgrade; `/skin update` still refreshes player skins.
+
 ## Further reading
 
 - [Upstream documentation](https://skinsrestorer.net/docs) and [API](https://skinsrestorer.net/docs/development/api)

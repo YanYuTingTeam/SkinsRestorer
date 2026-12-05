@@ -54,7 +54,6 @@ import java.util.stream.Stream;
 public final class SRHelpers {
     public static final String MESSAGE_CHANNEL = "sr:messagechannel";
     private static final String NAMEMC_IMG_URL = "https://s.namemc.com/i/%s.png";
-    public static final String DOWNLOAD_URL = "https://github.com/YanYuTingTeam/SkinsRestorer/releases";
 
     private SRHelpers() {
     }

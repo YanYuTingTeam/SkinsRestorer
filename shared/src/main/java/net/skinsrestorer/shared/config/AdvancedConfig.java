@@ -49,7 +49,7 @@ public class AdvancedConfig implements SettingsHolder {
     @Comment({
             "WARNING:",
             "When enabled, SkinsRestorer does not connect to external services.",
-            "Mojang skins, player UUID lookups, skin URLs, and update checks will not work.",
+            "Mojang skins, player UUID lookups, and skin URLs will not work.",
             "SkinsRestorer will only be able to access already downloaded skins.",
             "Enable this option only on servers without internet access."
     })

@@ -36,7 +36,6 @@ public class SRProxyPlugin {
 
         // Init listener
         init.initLoginProfileListener();
-        init.initAdminInfoListener();
 
         // Init commands
         plugin.initCommands();

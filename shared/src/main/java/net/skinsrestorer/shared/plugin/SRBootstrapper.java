@@ -21,7 +21,6 @@ import ch.jalu.injector.Injector;
 import net.skinsrestorer.shared.log.SRLogLevel;
 import net.skinsrestorer.shared.log.SRLogger;
 import net.skinsrestorer.shared.log.SRPlatformLogger;
-import net.skinsrestorer.shared.update.UpdateCheckInit;
 import net.skinsrestorer.shared.utils.SRHelpers;
 
 import java.nio.file.Path;
@@ -36,7 +35,6 @@ public final class SRBootstrapper {
             Class<? extends SRProxyAdapter> adapterClass,
             Path dataFolder,
             Class<? extends SRProxyPlatformInit> initClass) {
-        SRPlugin srPlugin = null;
         try {
             Injector injector = SRHelpers.createInjector();
 
@@ -48,7 +46,7 @@ public final class SRBootstrapper {
             injector.register(SRPlatformAdapter.class, adapter);
             injector.register(SRProxyAdapter.class, adapter);
 
-            srPlugin = new SRPlugin(injector, dataFolder);
+            SRPlugin srPlugin = new SRPlugin(injector, dataFolder);
 
             // Allow a platform to call plugin shutdown
             shutdownHookConsumer.accept(srPlugin::shutdown);
@@ -59,15 +57,6 @@ public final class SRBootstrapper {
 
             if (SRPlugin.isUnitTest()) {
                 throw new AssertionError(t);
-            }
-        }
-
-        if (srPlugin != null && !srPlugin.isUpdaterInitialized()) {
-            isrLogger.log(SRLogLevel.WARNING, "Updater was not initialized, a error occurred while starting the plugin. Forcing updater to initialize.");
-            try {
-                srPlugin.initUpdateCheck(UpdateCheckInit.InitCause.ERROR);
-            } catch (Throwable t) {
-                isrLogger.log(SRLogLevel.SEVERE, "An unexpected error occurred while initializing the updater. Please check the console for more details.", t);
             }
         }
     }

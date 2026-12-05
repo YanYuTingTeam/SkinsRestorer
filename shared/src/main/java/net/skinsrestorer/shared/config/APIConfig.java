@@ -27,7 +27,7 @@ public class APIConfig implements SettingsHolder {
     public static final String OUTBOUND_PREFIX = "api.outbound.";
     @Comment({
             "Override the network route for skin services and commands (including /sr dump).",
-            "When disabled, keep the existing JVM network settings. Does not affect updates or other plugins."
+            "When disabled, keep the existing JVM network settings. Does not affect other plugins."
     })
     public static final Property<Boolean> OUTBOUND_ENABLED = newProperty(OUTBOUND_PREFIX + "enabled", false);
     @Comment({
